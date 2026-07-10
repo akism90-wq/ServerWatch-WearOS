@@ -1,0 +1,21 @@
+package com.akism90.serverwatch.presentation
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.wear.compose.material3.Card
+import androidx.wear.compose.material3.Text
+
+@Composable
+fun StorageCard(
+    storage: StorageStatus,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick
+    ) {
+        Column {
+            Text("Storage")
+            Text("${storage.usedPercent}% used")
+        }
+    }
+}
