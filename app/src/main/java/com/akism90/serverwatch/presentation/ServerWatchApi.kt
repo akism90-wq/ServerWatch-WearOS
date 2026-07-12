@@ -2,6 +2,7 @@ package com.akism90.serverwatch.presentation
 
 import java.net.HttpURLConnection
 import java.net.URL
+import com.akism90.serverwatch.BuildConfig
 
 object ServerWatchApi {
 
@@ -9,7 +10,7 @@ object ServerWatchApi {
      * 10.0.2.2 is the Android emulator's special address for the
      * development machine hosting the emulator.
      */
-    private const val STATUS_URL = "http://10.0.2.2:5189/status"
+    private const val STATUS_URL = BuildConfig.SERVERWATCH_URL
 
     fun fetchStatusJson(): String {
         val connection = URL(STATUS_URL).openConnection() as HttpURLConnection

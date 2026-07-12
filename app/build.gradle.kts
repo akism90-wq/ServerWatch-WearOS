@@ -22,7 +22,23 @@ android {
     }
 
     buildTypes {
+
+        debug {
+            buildConfigField(
+                "String",
+                "SERVERWATCH_URL",
+                "\"http://192.168.0.225:5189/status\""
+            )
+        }
+
         release {
+
+            buildConfigField(
+                "String",
+                "SERVERWATCH_URL",
+                "\"http://192.168.0.126:5189/status\""
+            )
+
             optimization {
                 enable = false
             }
@@ -35,6 +51,7 @@ android {
     useLibrary("wear-sdk")
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
