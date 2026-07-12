@@ -13,6 +13,26 @@ fun HomeScreen(
     onStorageClick: () -> Unit,
     onDownloadsClick: () -> Unit
 ) {
+    val overallServiceState = when {
+        serverStatus.services.any { it.state == ServiceState.Down } ->
+            ServiceState.Down
+
+        serverStatus.services.any { it.state == ServiceState.Degraded } ->
+            ServiceState.Degraded
+
+        else ->
+            ServiceState.Up
+    }
+
+    val displayedDownload = serverStatus.downloads.firstOrNull()
+        ?: DownloadStatus(
+            name = "No active downloads",
+            sizeGb = 0.0,
+            progressPercent = 0,
+            state = "Idle",
+            suspicious = false
+        )
+
     ScalingLazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -32,7 +52,7 @@ fun HomeScreen(
             HomeServerCard(
                 name = serverStatus.server.name,
                 online = serverStatus.server.online,
-                serviceState = serverStatus.serviceHealth.state,
+                serviceState = overallServiceState,
                 onClick = onServerClick
             )
         }
@@ -46,7 +66,7 @@ fun HomeScreen(
 
         item {
             DownloadCard(
-                download = serverStatus.download,
+                download = displayedDownload,
                 onClick = onDownloadsClick
             )
         }

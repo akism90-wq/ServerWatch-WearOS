@@ -1,0 +1,35 @@
+package com.akism90.serverwatch.presentation
+
+import java.net.HttpURLConnection
+import java.net.URL
+
+object ServerWatchApi {
+
+    /*
+     * 10.0.2.2 is the Android emulator's special address for the
+     * development machine hosting the emulator.
+     */
+    private const val STATUS_URL = "http://10.0.2.2:5189/status"
+
+    fun fetchStatusJson(): String {
+        val connection = URL(STATUS_URL).openConnection() as HttpURLConnection
+
+        return try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = 5_000
+            connection.readTimeout = 5_000
+
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                throw IllegalStateException(
+                    "ServerWatch Agent returned HTTP ${connection.responseCode}"
+                )
+            }
+
+            connection.inputStream
+                .bufferedReader()
+                .use { reader -> reader.readText() }
+        } finally {
+            connection.disconnect()
+        }
+    }
+}

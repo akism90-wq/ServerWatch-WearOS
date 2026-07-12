@@ -1,30 +1,41 @@
 package com.akism90.serverwatch.presentation
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class ServerStatus(
     val server: ServerInfo,
     val storage: StorageStatus,
-    val download: DownloadStatus,
-    val serviceHealth: ServiceHealth
+    val downloads: List<DownloadStatus>,
+    val services: List<ServiceHealth>
 )
-
+@Serializable
 data class ServerInfo(
     val name: String,
-    val online: Boolean
+    val online: Boolean,
+    val operatingSystem: String
 ) {
     val statusSymbol: String
         get() = if (online) "●" else "○"
 }
-
+@Serializable
 data class StorageStatus(
-    val usedPercent: Int
+    val path: String,
+    val usedPercent: Int,
+    val freeGb: Double,
+    val warning: Boolean
 )
-
+@Serializable
 data class DownloadStatus(
     val name: String,
     val sizeGb: Double,
-    val progressPercent: Int
+    val progressPercent: Int,
+    val state: String,
+    val suspicious: Boolean
 )
-
+@Serializable
 data class ServiceHealth(
-    val state: ServiceState
+    val name: String,
+    val state: ServiceState,
+    val detail: String
 )
