@@ -21,6 +21,10 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.isActive
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,23 +47,32 @@ fun WearApp() {
     }
 
     LaunchedEffect(Unit) {
-        try {
-            val responseJson = withContext(Dispatchers.IO) {
-                ServerWatchApi.fetchStatusJson()
+        val jsonParser = Json {
+            ignoreUnknownKeys = true
+        }
+
+        while (isActive) {
+            try {
+                val responseJson = withContext(Dispatchers.IO) {
+                    ServerWatchApi.fetchStatusJson()
+                }
+
+                serverStatus =
+                    jsonParser.decodeFromString<ServerStatus>(responseJson)
+
+                //println(serverStatus?.downloads?.firstOrNull()?.progressPercent)
+
+
+                loadingError = null
+
+            } catch (exception: Exception) {
+                if (serverStatus == null) {
+                    loadingError =
+                        exception.message ?: "Unknown error"
+                }
             }
 
-            val jsonParser = Json {
-                /*
-                 * The backend currently returns alerts, which the Wear app
-                 * does not model yet.
-                 */
-                ignoreUnknownKeys = true
-            }
-
-            serverStatus = jsonParser.decodeFromString(responseJson)
-
-        } catch (exception: Exception) {
-            loadingError = exception.message ?: "Unknown error"
+            delay(5.seconds)
         }
     }
 

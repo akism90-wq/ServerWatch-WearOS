@@ -53,7 +53,9 @@ fun AppNavigation(
         }
 
         composable(DOWNLOADS_ROUTE) {
-            PlaceholderScreen("Downloads")
+            DownloadsScreen(
+                downloads = serverStatus.downloads
+            )
         }
     }
 }

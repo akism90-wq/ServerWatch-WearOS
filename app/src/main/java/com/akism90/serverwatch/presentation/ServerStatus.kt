@@ -28,8 +28,13 @@ data class StorageStatus(
 @Serializable
 data class DownloadStatus(
     val name: String,
+    val title: String,
+    val subtitle: String,
     val sizeGb: Double,
     val progressPercent: Int,
+    val downloadSpeedBytesPerSecond: Long,
+    val etaSeconds: Long,
+    val amountLeftGb: Double,
     val state: String,
     val suspicious: Boolean
 )

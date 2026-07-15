@@ -24,15 +24,6 @@ fun HomeScreen(
             ServiceState.Up
     }
 
-    val displayedDownload = serverStatus.downloads.firstOrNull()
-        ?: DownloadStatus(
-            name = "No active downloads",
-            sizeGb = 0.0,
-            progressPercent = 0,
-            state = "Idle",
-            suspicious = false
-        )
-
     ScalingLazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -66,7 +57,7 @@ fun HomeScreen(
 
         item {
             DownloadCard(
-                download = displayedDownload,
+                downloads = serverStatus.downloads,
                 onClick = onDownloadsClick
             )
         }
