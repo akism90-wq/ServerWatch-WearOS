@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 
 private const val HOME_ROUTE = "home"
 private const val STORAGE_ROUTE = "storage"
@@ -17,13 +19,15 @@ fun AppNavigation(
 ) {
     val navController = rememberSwipeDismissableNavController()
 
+    val currentServerStatus by rememberUpdatedState(serverStatus)
+
     SwipeDismissableNavHost(
         navController = navController,
         startDestination = HOME_ROUTE
     ) {
         composable(HOME_ROUTE) {
             HomeScreen(
-                serverStatus = serverStatus,
+                serverStatus = currentServerStatus,
                 onAttentionClick = {
                     navController.navigate(ATTENTION_ROUTE)
                 },
@@ -41,9 +45,10 @@ fun AppNavigation(
 
         composable(STORAGE_ROUTE) {
             StorageScreen(
-                storage = serverStatus.storage
+                storage = currentServerStatus.storage
             )
         }
+
         composable(ATTENTION_ROUTE) {
             PlaceholderScreen("Attention")
         }
@@ -54,7 +59,7 @@ fun AppNavigation(
 
         composable(DOWNLOADS_ROUTE) {
             DownloadsScreen(
-                downloads = serverStatus.downloads
+                downloads = currentServerStatus.downloads
             )
         }
     }
