@@ -8,32 +8,34 @@ import androidx.wear.compose.material3.Text
 @Composable
 fun DownloadCard(
     downloads: List<DownloadStatus>,
+    connected: Boolean,
     onClick: () -> Unit
 ) {
-    val suspiciousDownloads = downloads.count { it.suspicious }
+    val suspiciousDownloads =
+        downloads.count { download ->
+            download.suspicious
+        }
 
     Card(
         onClick = onClick
     ) {
-        Column {
+        Text("Downloads")
 
-            Text("Downloads")
-
-            when {
-                downloads.isEmpty() -> {
-                    Text("No active downloads")
-                    Text("Everything is quiet.")
+        if (!connected) {
+            Text("Connection lost")
+        } else if (downloads.isEmpty()) {
+            Text("No active downloads")
+        } else {
+            Text(
+                if (downloads.size == 1) {
+                    "1 active"
+                } else {
+                    "${downloads.size} active"
                 }
+            )
 
-                suspiciousDownloads > 0 -> {
-                    Text("${downloads.size} active")
-                    Text("⚠ Large download")
-                }
-
-                else -> {
-                    Text("${downloads.size} active")
-                    Text("No issues")
-                }
+            if (suspiciousDownloads > 0) {
+                Text("⚠ Large download")
             }
         }
     }

@@ -9,18 +9,28 @@ import androidx.wear.compose.material3.Text
 fun HomeServerCard(
     name: String,
     online: Boolean,
+    connected: Boolean,
     serviceState: ServiceState,
     onClick: () -> Unit
 ) {
-    val statusSymbol = if (online) "●" else "○"
+
     val serviceStatus = serviceState.name
+    val statusSymbol =
+        if (connected && online) "●" else "○"
+
+    val statusText =
+        if (!connected) {
+            "Connection lost"
+        } else {
+            serviceState.name
+        }
 
     Card(
         onClick = onClick
     ) {
         Column {
             Text("$name $statusSymbol")
-            Text(serviceStatus)
+            Text(statusText)
         }
     }
 }

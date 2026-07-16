@@ -7,8 +7,8 @@ import androidx.wear.compose.material3.Text
 
 @Composable
 fun AttentionCard(
-    message: String,
     hasAttention: Boolean,
+    message: String,
     onClick: () -> Unit
 ) {
     Card(

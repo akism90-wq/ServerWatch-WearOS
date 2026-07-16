@@ -8,6 +8,7 @@ import androidx.wear.compose.material3.Text
 @Composable
 fun StorageCard(
     storage: StorageStatus,
+    connected: Boolean,
     onClick: () -> Unit
 ) {
     Card(
@@ -15,7 +16,12 @@ fun StorageCard(
     ) {
         Column {
             Text("Storage")
-            Text("${storage.usedPercent}% used")
+
+            if (!connected) {
+                Text("Unable to assess")
+            } else {
+                Text("${storage.usedPercent}% used")
+            }
         }
     }
 }

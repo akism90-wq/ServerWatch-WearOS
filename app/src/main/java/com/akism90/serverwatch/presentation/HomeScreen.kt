@@ -8,6 +8,7 @@ import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 @Composable
 fun HomeScreen(
     serverStatus: ServerStatus,
+    connected: Boolean,
     onAttentionClick: () -> Unit,
     onServerClick: () -> Unit,
     onStorageClick: () -> Unit,
@@ -24,6 +25,34 @@ fun HomeScreen(
             ServiceState.Up
     }
 
+    val suspiciousDownloads =
+        serverStatus.downloads.count { download ->
+            download.suspicious
+        }
+
+    val hasAttention =
+        !connected ||
+                serverStatus.storage.warning ||
+                suspiciousDownloads > 0
+
+    val attentionMessage =
+        when {
+            !connected ->
+                "Connection lost\nUnable to assess server health"
+
+            serverStatus.storage.warning ->
+                "${serverStatus.storage.freeGb} GB free"
+
+            suspiciousDownloads == 1 ->
+                "Large download"
+
+            suspiciousDownloads > 1 ->
+                "$suspiciousDownloads large downloads"
+
+            else ->
+                "No attention required"
+        }
+
     ScalingLazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -33,8 +62,8 @@ fun HomeScreen(
 
         item {
             AttentionCard(
-                hasAttention = false,
-                message = "No attention required",
+                hasAttention = hasAttention,
+                message = attentionMessage,
                 onClick = onAttentionClick
             )
         }
@@ -43,6 +72,7 @@ fun HomeScreen(
             HomeServerCard(
                 name = serverStatus.server.name,
                 online = serverStatus.server.online,
+                connected = connected,
                 serviceState = overallServiceState,
                 onClick = onServerClick
             )
@@ -51,6 +81,7 @@ fun HomeScreen(
         item {
             StorageCard(
                 storage = serverStatus.storage,
+                connected = connected,
                 onClick = onStorageClick
             )
         }
@@ -58,6 +89,7 @@ fun HomeScreen(
         item {
             DownloadCard(
                 downloads = serverStatus.downloads,
+                connected = connected,
                 onClick = onDownloadsClick
             )
         }

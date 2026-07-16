@@ -4,10 +4,10 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-07-13T23:03:48.071955300Z">
+        <DropdownSelection timestamp="2026-07-16T21:54:12.616169Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=RFAY41CYT6J" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\akism\.android\avd\Wear_OS_XL_Round.avd" />
             </handle>
           </Target>
         </DropdownSelection>

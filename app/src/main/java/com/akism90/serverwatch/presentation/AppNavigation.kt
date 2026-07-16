@@ -15,11 +15,19 @@ private const val DOWNLOADS_ROUTE = "downloads"
 
 @Composable
 fun AppNavigation(
-    serverStatus: ServerStatus
+    serverStatus: ServerStatus,
+    connected: Boolean,
+    lastSuccessfulUpdateMillis: Long?
 ) {
     val navController = rememberSwipeDismissableNavController()
 
     val currentServerStatus by rememberUpdatedState(serverStatus)
+
+    val currentConnected by rememberUpdatedState(connected)
+
+    val currentLastSuccessfulUpdateMillis by rememberUpdatedState(
+        lastSuccessfulUpdateMillis
+    )
 
     SwipeDismissableNavHost(
         navController = navController,
@@ -28,6 +36,7 @@ fun AppNavigation(
         composable(HOME_ROUTE) {
             HomeScreen(
                 serverStatus = currentServerStatus,
+                connected = currentConnected,
                 onAttentionClick = {
                     navController.navigate(ATTENTION_ROUTE)
                 },
@@ -59,7 +68,10 @@ fun AppNavigation(
 
         composable(DOWNLOADS_ROUTE) {
             DownloadsScreen(
-                downloads = currentServerStatus.downloads
+                downloads = currentServerStatus.downloads,
+                connected = currentConnected,
+                lastSuccessfulUpdateMillis =
+                    currentLastSuccessfulUpdateMillis
             )
         }
     }
