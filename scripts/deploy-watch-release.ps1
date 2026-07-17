@@ -76,4 +76,6 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host
 Write-Host "ServerWatch release deployed successfully."
-Write-Host "Backend: https://grey-area.tail27a9c3.ts.net/serverwatch/status"
+Write-Host "Backend: https://grey-area.tail27a9c3.ts.net/serverwatch/status+
+
+"

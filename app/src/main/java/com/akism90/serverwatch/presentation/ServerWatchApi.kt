@@ -20,6 +20,11 @@ object ServerWatchApi {
             connection.connectTimeout = 5_000
             connection.readTimeout = 5_000
 
+            connection.setRequestProperty(
+                "X-ServerWatch-Api-Key",
+                BuildConfig.SERVERWATCH_API_KEY
+            )
+
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                 throw IllegalStateException(
                     "ServerWatch Agent returned HTTP ${connection.responseCode}"

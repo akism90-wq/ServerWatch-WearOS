@@ -15,6 +15,21 @@ val releaseSigningProperties = Properties().apply {
     }
 }
 
+val localPropertiesFile =
+    rootProject.file("local.properties")
+
+val localProperties = Properties().apply {
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use(::load)
+    }
+}
+
+fun requireLocalProperty(name: String): String =
+    localProperties.getProperty(name)
+        ?: throw GradleException(
+            "$name is missing from local.properties"
+        )
+
 android {
     namespace = "com.akism90.serverwatch"
     compileSdk {
@@ -56,6 +71,12 @@ android {
                 "SERVERWATCH_URL",
                 "\"http://192.168.0.225:5189/status\""
             )
+
+            buildConfigField(
+                "String",
+                "SERVERWATCH_API_KEY",
+                "\"${requireLocalProperty("SERVERWATCH_DEBUG_API_KEY")}\""
+            )
         }
 
         release {
@@ -65,6 +86,12 @@ android {
                 "String",
                 "SERVERWATCH_URL",
                 "\"https://grey-area.tail27a9c3.ts.net/serverwatch/status\""
+            )
+
+            buildConfigField(
+                "String",
+                "SERVERWATCH_API_KEY",
+                "\"${requireLocalProperty("SERVERWATCH_RELEASE_API_KEY")}\""
             )
 
             optimization {
