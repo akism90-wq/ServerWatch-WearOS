@@ -10,7 +10,7 @@ object ServerWatchApi {
      * 10.0.2.2 is the Android emulator's special address for the
      * development machine hosting the emulator.
      */
-    private const val STATUS_URL = BuildConfig.SERVERWATCH_URL
+    private val STATUS_URL = BuildConfig.SERVERWATCH_URL
 
     fun fetchStatusJson(): String {
         val connection = URL(STATUS_URL).openConnection() as HttpURLConnection

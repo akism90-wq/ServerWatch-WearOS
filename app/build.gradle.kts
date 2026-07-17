@@ -64,7 +64,7 @@ android {
             buildConfigField(
                 "String",
                 "SERVERWATCH_URL",
-                "\"http://192.168.0.126:5189/status\""
+                "\"https://grey-area.tail27a9c3.ts.net/serverwatch/status\""
             )
 
             optimization {
