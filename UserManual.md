@@ -226,17 +226,6 @@ ServerStatus
 
 The production client should use only `/status`.
 
-### Temporary diagnostic endpoints
-
-The following authenticated development endpoints still exist in the current Agent code:
-
-- `GET /qbittorrent/version`
-- `GET /qbittorrent/torrents`
-- `GET /qbittorrent/models`
-- `GET /qbittorrent/downloads`
-
-They expose increasing levels of qBittorrent detail and were created during integration work. They should be removed when no longer needed; they are not part of the intended stable client contract.
-
 ## Routine Production Operations
 
 All production commands below run on **`grey-area`** unless stated otherwise.
@@ -501,12 +490,6 @@ Change thresholds in production configuration and redeploy configuration deliber
 
 ## Known Technical Debt
 
-- `make status` is not authentication-aware.
-- Config deployment’s final health check is not authentication-aware.
-- Temporary qBittorrent diagnostic endpoints remain exposed behind the API key.
-- Some Agent source layout/naming is untidy (`Services/Services/ReleaseNameParser.cs`, and model filenames do not match the types they contain).
-- `QBittorrentService` contains older duplicate parsing helpers alongside the extracted parser.
-- Android package version fields do not match the v0.2.0 Git release.
 - The release deployment script’s final printed backend line contains a stray `+`/newline artifact.
 - The Wear Tile and complication are generated placeholders.
 
