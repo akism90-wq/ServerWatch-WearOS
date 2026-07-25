@@ -25,29 +25,19 @@ fun HomeScreen(
             ServiceState.Up
     }
 
-    val suspiciousDownloads =
-        serverStatus.downloads.count { download ->
-            download.suspicious
-        }
-
     val hasAttention =
-        !connected ||
-                serverStatus.storage.warning ||
-                suspiciousDownloads > 0
+        !connected || serverStatus.alerts.isNotEmpty()
 
     val attentionMessage =
         when {
             !connected ->
                 "Connection lost\nUnable to assess server health"
 
-            serverStatus.storage.warning ->
-                "${serverStatus.storage.freeGb} GB free"
+            serverStatus.alerts.size == 1 ->
+                serverStatus.alerts.first().title
 
-            suspiciousDownloads == 1 ->
-                "Large download"
-
-            suspiciousDownloads > 1 ->
-                "$suspiciousDownloads large downloads"
+            serverStatus.alerts.size > 1 ->
+                "${serverStatus.alerts.size} issues need attention"
 
             else ->
                 "No attention required"

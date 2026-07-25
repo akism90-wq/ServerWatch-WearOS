@@ -59,7 +59,10 @@ fun AppNavigation(
         }
 
         composable(ATTENTION_ROUTE) {
-            PlaceholderScreen("Attention")
+            AttentionScreen(
+                alerts = currentServerStatus.alerts,
+                connected = connected
+            )
         }
 
         composable(SERVER_ROUTE) {

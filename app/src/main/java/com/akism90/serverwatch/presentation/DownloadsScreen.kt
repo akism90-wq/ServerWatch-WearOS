@@ -128,7 +128,7 @@ fun DownloadsScreen(
                     )
 
                     if (download.suspicious) {
-                        Text("⚠ Large download")
+                        Text("⚠\uFE0F Large download")
                     }
                 }
             }

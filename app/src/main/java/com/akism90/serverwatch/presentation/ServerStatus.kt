@@ -7,7 +7,8 @@ data class ServerStatus(
     val server: ServerInfo,
     val storage: StorageStatus,
     val downloads: List<DownloadStatus>,
-    val services: List<ServiceHealth>
+    val services: List<ServiceHealth>,
+    val alerts: List<Alert>
 )
 @Serializable
 data class ServerInfo(
@@ -44,3 +45,17 @@ data class ServiceHealth(
     val state: ServiceState,
     val detail: String
 )
+
+@Serializable
+data class Alert(
+    val severity: AlertSeverity,
+    val title: String,
+    val message: String
+)
+
+@Serializable
+enum class AlertSeverity {
+    Information,
+    Warning,
+    Problem
+}

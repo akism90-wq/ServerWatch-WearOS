@@ -15,7 +15,13 @@ fun StorageCard(
         onClick = onClick
     ) {
         Column {
-            Text("Storage")
+            Text(
+                if (storage.warning) {
+                    "Storage ⚠️"
+                } else {
+                    "Storage"
+                }
+            )
 
             if (!connected) {
                 Text("Unable to assess")

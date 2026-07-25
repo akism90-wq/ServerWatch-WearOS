@@ -35,7 +35,7 @@ fun DownloadCard(
             )
 
             if (suspiciousDownloads > 0) {
-                Text("⚠ Large download")
+                Text("⚠\uFE0F Large download")
             }
         }
     }

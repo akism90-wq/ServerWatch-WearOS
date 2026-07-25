@@ -16,7 +16,7 @@ fun AttentionCard(
     ) {
         Column {
             if (hasAttention) {
-                Text("⚠ Attention")
+                Text("⚠️ Attention Required")
             } else {
                 Text("✓ All Good")
             }

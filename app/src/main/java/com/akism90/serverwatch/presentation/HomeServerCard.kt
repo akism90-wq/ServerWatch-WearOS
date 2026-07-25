@@ -16,13 +16,18 @@ fun HomeServerCard(
 
     val serviceStatus = serviceState.name
     val statusSymbol =
-        if (connected && online) "●" else "○"
+        when {
+            !connected -> "🔴"
+            serviceState == ServiceState.Up -> "🟢"
+            else -> "🟡"
+        }
 
     val statusText =
-        if (!connected) {
-            "Connection lost"
-        } else {
-            serviceState.name
+        when {
+            !connected -> "Connection lost"
+            serviceState == ServiceState.Up -> "Up"
+            serviceState == ServiceState.Degraded -> "Services degraded"
+            else -> "Services down"
         }
 
     Card(
