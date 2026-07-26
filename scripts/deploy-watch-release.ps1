@@ -29,14 +29,16 @@ if (-not (Test-Path $apkPath)) {
     throw "Release APK not found at: $apkPath"
 }
 
-$devices = & $adb devices |
-    Select-Object -Skip 1 |
-    ForEach-Object {
-        if ($_ -match "^(?<serial>.+?)\s+device$") {
-            $Matches["serial"]
-        }
-    } |
-    Select-Object -Unique
+$devices = @(
+& $adb devices |
+        Select-Object -Skip 1 |
+        ForEach-Object {
+            if ($_ -match "^(?<serial>.+?)\s+device$") {
+                $Matches["serial"]
+            }
+        } |
+        Select-Object -Unique
+)
 
 if ($devices.Count -eq 0) {
     throw "No ADB device is connected."
