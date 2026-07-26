@@ -66,7 +66,12 @@ fun AppNavigation(
         }
 
         composable(SERVER_ROUTE) {
-            PlaceholderScreen("Server")
+            ServerScreen(
+                server = currentServerStatus.server,
+                systemMetrics = currentServerStatus.systemMetrics,
+                services = currentServerStatus.services,
+                connected = currentConnected
+            )
         }
 
         composable(DOWNLOADS_ROUTE) {

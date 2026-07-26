@@ -8,8 +8,20 @@ data class ServerStatus(
     val storage: StorageStatus,
     val downloads: List<DownloadStatus>,
     val services: List<ServiceHealth>,
-    val alerts: List<Alert>
+    val alerts: List<Alert>,
+    val systemMetrics: SystemMetrics
 )
+
+@Serializable
+data class SystemMetrics(
+    val cpuUsagePercent: Double,
+    val memoryUsedGb: Double,
+    val memoryTotalGb: Double,
+    val temperatureCelsius: Double,
+    val loadAverage: Double,
+    val uptimeSeconds: Long
+)
+
 @Serializable
 data class ServerInfo(
     val name: String,
@@ -19,6 +31,7 @@ data class ServerInfo(
     val statusSymbol: String
         get() = if (online) "●" else "○"
 }
+
 @Serializable
 data class StorageStatus(
     val path: String,
@@ -26,6 +39,7 @@ data class StorageStatus(
     val freeGb: Double,
     val warning: Boolean
 )
+
 @Serializable
 data class DownloadStatus(
     val name: String,
@@ -39,6 +53,7 @@ data class DownloadStatus(
     val state: String,
     val suspicious: Boolean
 )
+
 @Serializable
 data class ServiceHealth(
     val name: String,
