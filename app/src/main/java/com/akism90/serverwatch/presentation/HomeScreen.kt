@@ -4,6 +4,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.akism90.serverwatch.R
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 
 @Composable
 fun HomeScreen(
@@ -43,11 +52,37 @@ fun HomeScreen(
                 "No attention required"
         }
 
+    val showHealthyCat =
+        connected &&
+                !hasAttention &&
+                overallServiceState == ServiceState.Up
+
     ScalingLazyColumn(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
             Header("ServerWatch")
+        }
+
+
+        if (showHealthyCat) {
+            item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(97.dp)
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.sleeping_catt),
+                        contentDescription = "Sleeping cat",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(100.dp)
+                            .offset(y = 15.dp),
+                        contentScale = ContentScale.Crop
+                    )
+                }
+            }
         }
 
         item {
