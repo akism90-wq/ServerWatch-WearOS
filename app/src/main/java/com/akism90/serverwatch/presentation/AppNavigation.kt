@@ -54,7 +54,8 @@ fun AppNavigation(
 
         composable(STORAGE_ROUTE) {
             StorageScreen(
-                storage = currentServerStatus.storage
+                storage = currentServerStatus.storage,
+                connected = currentConnected
             )
         }
 

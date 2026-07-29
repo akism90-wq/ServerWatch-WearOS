@@ -36,8 +36,17 @@ data class ServerInfo(
 data class StorageStatus(
     val path: String,
     val usedPercent: Int,
+    val usedGb: Double,
     val freeGb: Double,
+    val totalGb: Double,
+    val categories: List<StorageCategoryStatus>,
     val warning: Boolean
+)
+
+@Serializable
+data class StorageCategoryStatus(
+    val name: String,
+    val usedGb: Double
 )
 
 @Serializable
