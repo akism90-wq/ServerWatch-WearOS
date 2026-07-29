@@ -25,14 +25,32 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
-
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.wear.compose.material3.AlertDialog
+import androidx.wear.compose.material3.AlertDialogDefaults
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun DownloadsScreen(
     downloads: List<DownloadStatus>,
     connected: Boolean,
-    lastSuccessfulUpdateMillis: Long?
+    lastSuccessfulUpdateMillis: Long?,
+    onDownloadClick: (DownloadStatus) -> Unit
 ) {
+
+    var selectedDownload by remember {
+        mutableStateOf<DownloadStatus?>(null)
+    }
+
+    var deleting by remember {
+        mutableStateOf(false)
+    }
+
+    val coroutineScope = rememberCoroutineScope()
 
     var currentTimeMillis by remember {
         mutableLongStateOf(System.currentTimeMillis())
@@ -91,7 +109,10 @@ fun DownloadsScreen(
                 println("DownloadsScreen: ${download.progressPercent}")
 
                 Card(
-                    onClick = {}
+                    onClick = {
+                        selectedDownload = download
+                        onDownloadClick(download)
+                    }
                 ) {
                     val displayText =
                         if (download.subtitle.isBlank()) {
@@ -133,6 +154,65 @@ fun DownloadsScreen(
                 }
             }
         }
+    }
+
+    selectedDownload?.let { download ->
+        AlertDialog(
+            visible = true,
+            onDismissRequest = {
+                if (!deleting) {
+                    selectedDownload = null
+                }
+            },
+            title = {
+                Text("Delete download?")
+            },
+            text = {
+                if (deleting) {
+                    Text("Deleting...")
+                } else {
+                    Text(
+                        "Permanently delete ${download.title} and its files?"
+                    )
+                }
+            },
+            confirmButton = {
+                AlertDialogDefaults.ConfirmButton(
+                    onClick = {
+                        if (!deleting) {
+                            deleting = true
+
+                            coroutineScope.launch {
+                                try {
+                                    withContext(Dispatchers.IO) {
+                                        ServerWatchApi.deleteDownload(
+                                            download.hash
+                                        )
+                                    }
+
+                                    selectedDownload = null
+                                } catch (exception: Exception) {
+                                    println(
+                                        "Delete failed: ${exception.message}"
+                                    )
+                                } finally {
+                                    deleting = false
+                                }
+                            }
+                        }
+                    }
+                )
+            },
+            dismissButton = {
+                AlertDialogDefaults.DismissButton(
+                    onClick = {
+                        if (!deleting) {
+                            selectedDownload = null
+                        }
+                    }
+                )
+            }
+        )
     }
 }
 @Composable

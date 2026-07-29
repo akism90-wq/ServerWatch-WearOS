@@ -3,6 +3,7 @@ package com.akism90.serverwatch.presentation
 import java.net.HttpURLConnection
 import java.net.URL
 import com.akism90.serverwatch.BuildConfig
+import java.io.OutputStreamWriter
 
 object ServerWatchApi {
 
@@ -34,6 +35,43 @@ object ServerWatchApi {
             connection.inputStream
                 .bufferedReader()
                 .use { reader -> reader.readText() }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    fun deleteDownload(hash: String) {
+        val deleteUrl =
+            STATUS_URL.replace("/status", "/downloads/delete")
+
+        val connection =
+            URL(deleteUrl).openConnection() as HttpURLConnection
+
+        try {
+            connection.requestMethod = "POST"
+            connection.connectTimeout = 5_000
+            connection.readTimeout = 5_000
+            connection.doOutput = true
+
+            connection.setRequestProperty(
+                "Content-Type",
+                "application/json"
+            )
+
+            connection.setRequestProperty(
+                "X-ServerWatch-Api-Key",
+                BuildConfig.SERVERWATCH_API_KEY
+            )
+
+            OutputStreamWriter(connection.outputStream).use { writer ->
+                writer.write("""{"hash":"$hash"}""")
+            }
+
+            if (connection.responseCode != HttpURLConnection.HTTP_NO_CONTENT) {
+                throw IllegalStateException(
+                    "ServerWatch Agent returned HTTP ${connection.responseCode}"
+                )
+            }
         } finally {
             connection.disconnect()
         }

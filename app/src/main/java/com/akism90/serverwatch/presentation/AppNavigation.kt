@@ -80,7 +80,10 @@ fun AppNavigation(
                 downloads = currentServerStatus.downloads,
                 connected = currentConnected,
                 lastSuccessfulUpdateMillis =
-                    currentLastSuccessfulUpdateMillis
+                    currentLastSuccessfulUpdateMillis,
+                onDownloadClick = { download ->
+                    println("Download tapped: ${download.title}")
+                }
             )
         }
     }

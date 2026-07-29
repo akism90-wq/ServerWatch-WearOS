@@ -51,6 +51,7 @@ data class StorageCategoryStatus(
 
 @Serializable
 data class DownloadStatus(
+    val hash: String,
     val name: String,
     val title: String,
     val subtitle: String,
