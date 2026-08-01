@@ -17,18 +17,132 @@ ServerWatch consists of two separate projects:
 
 ---
 
-## Features
+## What ServerWatch Can Do
 
-- 🐱 Healthy-state sleeping cat mascot
-- 🖥️ Live server health and operating-system information
-- 📊 CPU, RAM, temperature, load and uptime monitoring
-- 💾 Storage capacity and category breakdown
-- ⬇️ Active qBittorrent download monitoring
-- ⚠️ Suspiciously large download warnings
-- 🗑️ Authenticated remote deletion of torrents and downloaded files
-- 🧩 Service monitoring for Jellyfin, qBittorrent, Sonarr, Radarr, Prowlarr and Immich
-- 📡 Connection-loss awareness and cached-data handling
-- 🔄 Automatic polling and reconnection
+## 🐱 Healthy-state sleeping cat mascot
+<p align="center">
+  <img src="docs/images/home-healthy.png" width="220" alt="Healthy home screen">
+</p>
+
+## Healthy-State Behaviour
+
+When the server is connected and no issues require attention, ServerWatch displays its sleeping cat mascot alongside:
+
+```text
+☕ System Healthy
+Everything is OK.
+```
+The mascot disappears automatically when ServerWatch detects:
+
+- Connection loss
+- A service failure
+- A storage warning
+- A suspiciously large download
+- Any backend-generated alert
+
+### ⚠️ Attention card 
+
+<p align="center">
+  <img src="docs/images/attention-screen-issues.png" width="220" alt="Healthy home screen">
+</p>
+
+The Attention screen brings together every active alert in one place, allowing problems to be identified at a glance.
+
+---
+
+## 🖥️ Live server health and operating-system information
+<p align="center">
+  <img src="docs/images/home-healthy2.png" width="220" alt="Healthy home screen">
+</p>
+
+### 📊 CPU, RAM, temperature, load and uptime 
+<p align="center">
+  <img src="docs/images/server-monitor-screen-1.jpg" width="220" alt="Healthy home screen">
+</p>
+
+### 🧩 Service monitoring for Jellyfin, qBittorrent, Sonarr, Radarr, Prowlarr and Immich
+<p align="center">
+  <img src="docs/images/server-monitor-screen-2.jpg" width="220" alt="Healthy home screen">
+</p>
+
+## 💾 Storage capacity and category breakdown
+<p align="center">
+  <img src="docs/images/storage-screen-summary.jpg" width="220" alt="Healthy home screen">
+</p>
+
+Storage usage is broken down into Movies, TV Shows, Photos (Immich), Downloads and Other, making it easy to understand where disk space is being consumed.
+
+<p align="center">
+  <img src="docs/images/downloads-screen-1.jpg" width="220" alt="Healthy home screen">
+</p>
+
+## ⬇️ Active qBittorrent download monitoring
+
+<p align="center">
+  <img src="docs/images/downloads-screen.jpg" width="220" alt="Healthy home screen">
+</p>
+
+### ⚠️ Suspiciously large download warnings
+
+<p align="center">
+  <img src="docs/images/large-download-card.png" width="220" alt="Healthy home screen">
+</p>
+
+### 🗑️ Authenticated remote deletion of torrents and downloaded files
+
+<p align="center">
+  <img src="docs/images/delete-download.jpg" width="220" alt="Healthy home screen">
+</p>
+
+### Download Control notes
+ServerWatch can securely delete an active qBittorrent download from the watch.
+
+The flow is:
+
+```text
+Downloads
+    │
+    ▼
+Tap active download
+    │
+    ▼
+Confirmation dialog
+    │
+    ├── Cancel
+    │
+    └── Confirm
+            │
+            ▼
+Authenticated Agent request
+            │
+            ▼
+qBittorrent removes torrent and files
+```
+
+Deletion is protected by:
+
+- HTTPS
+- API-key authentication
+- A confirmation dialog
+- Torrent hash validation
+
+---
+
+## 📡 Connection-loss awareness and cached-data handling
+
+<p align="center">
+  <img src="docs/images/connection-lost.png" width="220" alt="Healthy home screen">
+</p>
+
+<p align="center">
+  <img src="docs/images/cached-data.png" width="220" alt="Healthy home screen">
+</p>
+
+When in this state the system continues and attempts **automatic polling and reconnection** 🔄
+
+
+## Additional Features 
+
 - 🔒 API-key authentication
 - 🌐 HTTPS access through Tailscale Funnel
 - ⚡ Lightweight .NET Agent
@@ -36,17 +150,7 @@ ServerWatch consists of two separate projects:
 
 ---
 
-## Screenshots
 
-<p align="center">
-  <img src="docs/images/home-healthy.png" width="220" alt="Healthy home screen">
-  <img src="docs/images/storage.png" width="220" alt="Storage dashboard">
-</p>
-
-<p align="center">
-  <img src="docs/images/downloads.png" width="220" alt="Active downloads">
-  <img src="docs/images/delete-confirmation.png" width="220" alt="Deletion confirmation">
-</p>
 
 ---
 
@@ -95,59 +199,9 @@ This keeps infrastructure-specific behaviour behind a stable API and allows futu
 
 ---
 
-## Healthy-State Behaviour
 
-When the server is connected and no issues require attention, ServerWatch displays its sleeping cat mascot alongside:
 
-```text
-☕ System Healthy
-Everything is OK.
-```
 
-The mascot disappears automatically when ServerWatch detects:
-
-- Connection loss
-- A service failure
-- A storage warning
-- A suspiciously large download
-- Any backend-generated alert
-
----
-
-## Download Control
-
-ServerWatch can securely delete an active qBittorrent download from the watch.
-
-The flow is:
-
-```text
-Downloads
-    │
-    ▼
-Tap active download
-    │
-    ▼
-Confirmation dialog
-    │
-    ├── Cancel
-    │
-    └── Confirm
-            │
-            ▼
-Authenticated Agent request
-            │
-            ▼
-qBittorrent removes torrent and files
-```
-
-Deletion is protected by:
-
-- HTTPS
-- API-key authentication
-- A confirmation dialog
-- Torrent hash validation
-
----
 
 ## Requirements
 
