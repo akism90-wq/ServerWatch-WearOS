@@ -12,9 +12,5 @@ fun PlaceholderScreen(
         item {
             Text(title)
         }
-
-        item {
-            Text("TODO")
-        }
     }
 }
