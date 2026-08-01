@@ -18,7 +18,7 @@ fun AttentionCard(
             if (hasAttention) {
                 Text("⚠️ Attention Required")
             } else {
-                Text("✓ All Good")
+                Text("☕ System Healthy")
             }
 
             Text(message)

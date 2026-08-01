@@ -49,7 +49,7 @@ fun HomeScreen(
                 "${serverStatus.alerts.size} issues need attention"
 
             else ->
-                "No attention required"
+                "Everything is OK."
         }
 
     val showHealthyCat =
